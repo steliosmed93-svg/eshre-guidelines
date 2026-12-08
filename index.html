@@ -123,6 +123,11 @@ body.dark .fn.warn{background:#4c0519;color:#ffe4e6}
 .printbtn{cursor:pointer}
 @media (max-width:700px){.upcoming ul{columns:1}}
 @media print{.hero,.panel,.grid,footer,.overlay,.close,.links,.kw,.upcoming,#flows{display:none!important}.drawer{position:static;transform:none;width:100%;box-shadow:none}.dhead{color:#000;background:none!important}.dhead .tag,.dhead .type{color:#000}body{background:#fff}}
+.rt{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rt th{background:var(--c);color:#fff;text-align:left;padding:9px 12px;font-weight:600}
+.rt td{padding:9px 12px;border-top:1px solid var(--line);background:var(--surface)}
+.rt tr:nth-child(even) td{background:var(--bg)}
+.rtnote{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 40px;max-width:820px;margin:0 auto}
 @media (max-width:560px){.grid{grid-template-columns:1fr}.searchbox input{padding-right:20px}.searchbox kbd{display:none}.hero{padding-top:36px}}
 </style>
@@ -214,8 +219,8 @@ const CATS = {
 const G = [
 {id:"os",title:"Ovarian Stimulation for IVF/ICSI",short:"Ovarian stimulation",year:2025,type:"Evidence-based guideline",cat:"Ovarian stimulation & IVF",
  summary:"Updated guidance on predicting ovarian response, choosing protocols and gonadotropin doses, adjuvants, triggering and luteal phase support for IVF/ICSI.",
- points:["Use AMH or antral follicle count (AFC) to predict ovarian response; age, BMI, basal FSH, LH, oestradiol, progesterone and inhibin B are not advised for this purpose.","No ovarian reserve test reliably predicts pregnancy or live birth.","The GnRH antagonist protocol is preferred over GnRH agonist protocols in the general IVF/ICSI population (similar efficacy, better safety); a fixed antagonist start is probably preferred over a flexible start.","Predicted high responders: antagonist protocol, with a reduced dose (about 100 to under 150 IU) to lower OHSS risk.","Predicted normal responders: conventional dosing (150 to 225 IU); neither higher nor lower doses are advised.","Predicted low responders: doses above 300 IU are not recommended.","Pre-treatment with oestrogen, progesterone or the combined pill is not advised to improve efficacy in antagonist cycles.","Adjuncts such as growth hormone, DHEA, testosterone, letrozole, clomiphene and routine metformin (PCOS) are generally not recommended; mid-stimulation dose changes are probably not recommended."],
- tags:["AMH","AFC","OHSS","GnRH antagonist","GnRH agonist","gonadotropins","FSH","hMG","letrozole","growth hormone","DHEA","poor responder","high responder","PCOS","trigger","luteal phase support","progesterone","COCP"],
+ points:["Use AMH or antral follicle count (AFC) to predict ovarian response (see reference values below); age, BMI, basal FSH, LH, oestradiol, progesterone and inhibin B are not advised for this purpose.","No ovarian reserve test reliably predicts pregnancy or live birth.","The GnRH antagonist protocol is preferred over GnRH agonist protocols in the general IVF/ICSI population (similar efficacy, better safety); a fixed antagonist start is probably preferred over a flexible start.","Predicted high responders: antagonist protocol, with a reduced dose (about 100 to under 150 IU) to lower OHSS risk.","Predicted normal responders: conventional dosing (150 to 225 IU); neither higher nor lower doses are advised.","Predicted low responders: doses above 300 IU are not recommended.","Pre-treatment with oestrogen, progesterone or the combined pill is not advised to improve efficacy in antagonist cycles.","Adjuncts such as growth hormone, DHEA, testosterone, letrozole, clomiphene and routine metformin (PCOS) are generally not recommended; mid-stimulation dose changes are probably not recommended."],
+ tags:["AMH","AFC","AMH normal range","AMH values","antral follicle count","Bologna","POSEIDON","pmol/L","ng/mL","OHSS","GnRH antagonist","GnRH agonist","gonadotropins","FSH","hMG","letrozole","growth hormone","DHEA","poor responder","high responder","PCOS","trigger","luteal phase support","progesterone","COCP"],
  link:"https://www.eshre.eu/Guidelines-and-Legal/Guidelines/Ovarian-Stimulation-in-IVF-ICSI"},
 
 {id:"et",title:"Number of Embryos to Transfer during IVF/ICSI",short:"Embryo transfer",year:2023,type:"Evidence-based guideline",cat:"Ovarian stimulation & IVF",
@@ -280,7 +285,7 @@ const G = [
 
 {id:"fp",title:"Female Fertility Preservation",short:"Female fertility preservation",year:2020,type:"Evidence-based guideline",cat:"Fertility preservation",
  summary:"Guideline covering counselling, oocyte, embryo and ovarian tissue cryopreservation, and later use, for women facing gonadotoxic treatment or other risks.",
- points:["Offer decision aids and involve a multidisciplinary team in assessing risks.","Fertility preservation is not recommended for women with overt POI.","Use AMH or AFC to predict response to stimulation; pre-treatment AMH predicts ovarian recovery (breast cancer, haematological disease) but not future fertility.","Oocyte cryopreservation is an established option; women with a partner can split oocytes between oocyte and embryo freezing.","In oestrogen-sensitive disease, adding letrozole during stimulation is probably recommended.","Ovarian tissue cryopreservation: slow freezing is standard; transplant orthotopically, check tissue for residual malignant cells, and avoid if the ovary is involved by cancer.","Stop tamoxifen at least 3 months before trying to conceive."],
+ points:["Offer decision aids and involve a multidisciplinary team in assessing risks.","Fertility preservation is not recommended for women with overt POI.","Use AMH or AFC to predict response to stimulation (OTC probably not offered when AMH < 0.5 ng/mL and AFC < 5); pre-treatment AMH predicts ovarian recovery (breast cancer, haematological disease) but not future fertility.","Oocyte cryopreservation is an established option; women with a partner can split oocytes between oocyte and embryo freezing.","In oestrogen-sensitive disease, adding letrozole during stimulation is probably recommended.","Ovarian tissue cryopreservation: slow freezing is standard; transplant orthotopically, check tissue for residual malignant cells, and avoid if the ovary is involved by cancer.","Stop tamoxifen at least 3 months before trying to conceive."],
  tags:["oncofertility","oocyte cryopreservation","egg freezing","embryo cryopreservation","ovarian tissue cryopreservation","OTC","OTT","letrozole","random start","breast cancer","GnRH agonist","transgender","AMH"],
  doi:"10.1093/hropen/hoaa052"},
 
@@ -418,6 +423,18 @@ const G = [
  link:"https://www.eshre.eu/en/Guidelines-and-Legal/Guidelines/Diagnosis-and-classification-of-Genital-Anomalies"}
 ];
 
+/* ---------- reference values ---------- */
+const AMH_TABLE = `<div style="overflow-x:auto"><table class="rt">
+<thead><tr><th>Predicted response</th><th>AMH (ng/mL)</th><th>AMH (pmol/L)</th><th>AFC (2–10 mm, both ovaries)</th></tr></thead>
+<tbody>
+<tr><td><b style="color:#e11d48">Low</b> (poor responder)</td><td>&lt; 1.1 (POSEIDON &lt; 1.2)</td><td>&lt; 8</td><td>&lt; 5–7</td></tr>
+<tr><td><b style="color:#16a34a">Normal</b></td><td>≈ 1.1 – 3.5</td><td>≈ 8 – 25</td><td>≈ 7 – 15</td></tr>
+<tr><td><b style="color:#f59e0b">High</b> (OHSS risk)</td><td>&gt; 3.5</td><td>&gt; 25</td><td>&gt; 15 (risk rises further &gt; 20)</td></tr>
+<tr><td><b>Very low reserve</b> (FP: ovarian tissue freezing probably not offered)</td><td>&lt; 0.5</td><td>&lt; 3.6</td><td>&lt; 5</td></tr>
+</tbody></table></div>
+<p class="rtnote">Conversion: 1 ng/mL = 7.14 pmol/L. AMH falls with age, so read results against age-specific values. Results differ between assays (Gen II, Elecsys, Access), and some labs report pmol/L. AFC: count follicles 2–10 mm in both ovaries by TVUS in the early follicular phase. ESHRE does not set fixed cut-offs: these are the commonly used Bologna and POSEIDON thresholds, so check your own lab and assay. AMH and AFC predict the number of oocytes, not pregnancy or live birth. AMH is not the primary test for diagnosing POI.</p>`;
+const REFS = {os:AMH_TABLE, fp:AMH_TABLE};
+
 /* ---------- flowcharts (summarised, simplified for quick reference) ---------- */
 const S=(x)=>({t:"start",x}), P=(x)=>({t:"step",x}), E=(x)=>({t:"end",x}), W=(x)=>({t:"warn",x}), Q=(x,b)=>({t:"q",x,b});
 const B=(l,...n)=>({l,n});
@@ -425,9 +442,9 @@ const FLOWS = {
  os:[S("Planning ovarian stimulation for IVF/ICSI"),
    P("Predict response with AMH or AFC (not age, BMI or basal hormones)"),
    Q("Predicted ovarian response?",[
-     B("High",P("GnRH antagonist protocol"),P("Reduced FSH dose (≈100 to <150 IU)"),Q("High OHSS risk at trigger?",[B("Yes",P("GnRH agonist trigger"),E("Freeze-all")),B("No",E("Standard trigger, fresh transfer"))])),
-     B("Normal",P("GnRH antagonist protocol (fixed start)"),P("150–225 IU gonadotropins"),W("No routine adjuvants or mid-cycle dose changes"),E("Standard trigger and luteal support")),
-     B("Low",P("GnRH antagonist protocol"),W("Do not exceed 300 IU"),W("No GH, DHEA, testosterone, letrozole add-on"),E("Counsel on realistic expectations"))])],
+     B("High · AMH > 3.5 ng/mL (> 25 pmol/L) or AFC > 15",P("GnRH antagonist protocol"),P("Reduced FSH dose (≈100 to <150 IU)"),Q("High OHSS risk at trigger?",[B("Yes",P("GnRH agonist trigger"),E("Freeze-all")),B("No",E("Standard trigger, fresh transfer"))])),
+     B("Normal · AMH ≈ 1.1–3.5 ng/mL (8–25 pmol/L) or AFC ≈ 7–15",P("GnRH antagonist protocol (fixed start)"),P("150–225 IU gonadotropins"),W("No routine adjuvants or mid-cycle dose changes"),E("Standard trigger and luteal support")),
+     B("Low · AMH < 1.1 ng/mL (< 8 pmol/L) or AFC < 5–7",P("GnRH antagonist protocol"),W("Do not exceed 300 IU"),W("No GH, DHEA, testosterone, letrozole add-on"),E("Counsel on realistic expectations"))])],
  et:[S("Deciding how many embryos to transfer"),
    P("Discuss maternal, fetal and neonatal risks of twins, costs and psychosocial impact"),
    Q("Normal responder?",[B("Yes",E("Elective single embryo transfer (eSET)")),B("Other situations",P("eSET remains the default; time-lapse or PGT-A results are not reasons for DET"),W("Never transfer more than 2 embryos"))]),
@@ -474,7 +491,7 @@ const FLOWS = {
    Q("Overt POI already?",[B("Yes",W("Fertility preservation not recommended")),B("No",
      Q("Time and suitability for stimulation?",[
        B("Yes",P("Ovarian stimulation (random start possible)"),P("Letrozole if oestrogen-sensitive cancer"),E("Oocyte and/or embryo cryopreservation")),
-       B("No / prepubertal",E("Ovarian tissue cryopreservation (slow freezing)"))]))]),
+       B("No / prepubertal",E("Ovarian tissue cryopreservation (slow freezing)"),W("OTC probably not offered if AMH < 0.5 ng/mL and AFC < 5, or advanced age"))]))]),
    P("Breast cancer: GnRHa during chemo as an option for ovarian protection, not a substitute"),
    E("Later: check tissue for malignant cells before transplant; stop tamoxifen ≥ 3 months before pregnancy")],
  ttc:[S("Boy or adolescent facing gonadotoxic therapy"),
@@ -625,7 +642,7 @@ function render(){
     $("#flows").innerHTML = fl.map(({g})=>`<div class="flowcard" style="--c:${g.color}">
       <div class="meta"><span class="tag">${esc(g.cat)}</span><span class="year">${g.year}</span></div>
       <h3>${esc(g.title)}</h3><div class="sub">Simplified pathway for quick reference · <a href="#${g.id}" data-open="${g.id}">open full notes</a></div>
-      <div class="fcwrap">${renderFlow(g.flow,ts)}</div>${LEGEND}</div>`).join("");
+      <div class="fcwrap">${renderFlow(g.flow,ts)}</div>${LEGEND}${REFS[g.id]?`<h4 style="margin:18px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Reference values: AMH and AFC</h4>${REFS[g.id]}`:""}</div>`).join("");
     document.querySelectorAll("[data-open]").forEach(a=>a.onclick=e=>{e.preventDefault();openG(a.dataset.open);});
     return;
   }
@@ -669,6 +686,7 @@ function openG(id){
       <p style="margin:0">${hl(g.summary,ts)}</p>
       <h4>Key points</h4>
       <ul>${g.points.map(p=>`<li>${hl(p,ts)}</li>`).join("")}</ul>
+      ${REFS[g.id]?`<h4>Reference values: AMH and AFC</h4>${REFS[g.id]}`:""}
       ${g.flow?`<h4>Flowchart</h4><div class="fcwrap" style="overflow-x:auto">${renderFlow(g.flow,ts)}</div>${LEGEND}`:""}
       <h4>Read the full document</h4>
       <div class="links">
