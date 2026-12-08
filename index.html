@@ -15,6 +15,7 @@
 }
 body.dark{--bg:#0f1424;--surface:#171e33;--ink:#e8ecf8;--muted:#9aa4c4;--line:#27304b;--shadow:0 6px 24px rgba(0,0,0,.35)}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;transition:background .25s,color .25s}
 a{color:var(--brand)}
@@ -69,7 +70,7 @@ body.dark mark{background:#a16207;color:#fff}
 /* drawer */
 .overlay{position:fixed;inset:0;background:rgba(15,20,40,.45);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.2s;z-index:20}
 .overlay.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(640px,100%);background:var(--surface);z-index:21;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(820px,100%);background:var(--surface);z-index:21;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
 .drawer.open{transform:none}
 .dhead{padding:26px 28px 20px;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#1e1b4b))}
 .dhead h2{margin:12px 0 6px;font-size:23px;line-height:1.25}
@@ -88,6 +89,40 @@ body.dark mark{background:#a16207;color:#fff}
 .kw{display:flex;flex-wrap:wrap;gap:6px}
 .kw span{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--muted);cursor:pointer}
 .kw span:hover{color:var(--ink)}
+/* view tabs */
+.tabs{display:inline-flex;background:rgba(255,255,255,.16);border-radius:14px;padding:4px;margin-top:22px;gap:4px}
+.tabs button{border:0;background:transparent;color:#fff;font:600 14px Inter;padding:9px 16px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:#fff;color:#4f46e5}
+/* flowcharts */
+.fc{display:flex;flex-direction:column;align-items:center;gap:0;font-size:13.5px}
+.fn{position:relative;max-width:440px;width:100%;text-align:center;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);line-height:1.4}
+.fn.start{background:var(--c);color:#fff;border-color:transparent;font-weight:700;border-radius:999px}
+.fn.q{background:color-mix(in srgb,var(--c) 10%,var(--surface));border-color:var(--c);font-weight:600}
+.fn.q:before{content:"?";position:absolute;left:-10px;top:-10px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font:800 12px/22px Inter}
+.fn.end{background:#ecfdf5;border-color:#34d399;color:#065f46;font-weight:600}
+.fn.warn{background:#fff1f2;border-color:#fb7185;color:#9f1239}
+body.dark .fn.end{background:#064e3b;color:#d1fae5}
+body.dark .fn.warn{background:#4c0519;color:#ffe4e6}
+.arr{width:2px;height:18px;background:var(--muted);opacity:.5;position:relative}
+.arr:after{content:"";position:absolute;bottom:-1px;left:-4px;border:5px solid transparent;border-top-color:var(--muted);border-bottom:0;opacity:.9}
+.br{display:flex;gap:12px;width:100%;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.bcol{flex:1 1 180px;max-width:440px;display:flex;flex-direction:column;align-items:center;border-top:2px solid color-mix(in srgb,var(--c) 45%,transparent);padding-top:0}
+.bl{font:700 11.5px Inter;color:#fff;background:var(--c);border-radius:999px;padding:3px 10px;margin:-10px 0 0}
+.flowcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-top:18px}
+.flowcard h3{margin:0 0 4px;font-size:18px}
+.flowcard .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.flowcard .fcwrap{overflow-x:auto;padding:12px 4px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-2px;border:1.5px solid}
+.badge-new{font:700 10.5px Inter;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 8px}
+.fbadge{font:700 10.5px Inter;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);border-radius:999px;padding:3px 8px}
+.upcoming{margin-top:30px}
+.upcoming h2{font-size:20px;margin:0 0 6px}
+.upcoming ul{margin:10px 0 0;padding-left:20px;columns:2;column-gap:30px;color:var(--muted);font-size:14px}
+.upcoming li{margin-bottom:6px;break-inside:avoid}
+.printbtn{cursor:pointer}
+@media (max-width:700px){.upcoming ul{columns:1}}
+@media print{.hero,.panel,.grid,footer,.overlay,.close,.links,.kw,.upcoming,#flows{display:none!important}.drawer{position:static;transform:none;width:100%;box-shadow:none}.dhead{color:#000;background:none!important}.dhead .tag,.dhead .type{color:#000}body{background:#fff}}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 40px;max-width:820px;margin:0 auto}
 @media (max-width:560px){.grid{grid-template-columns:1fr}.searchbox input{padding-right:20px}.searchbox kbd{display:none}.hero{padding-top:36px}}
 </style>
@@ -107,6 +142,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 40p
       <kbd>/</kbd>
     </div>
     <div class="quick" id="quick"></div>
+    <div class="tabs" id="tabs">
+      <button data-view="notes" class="on">📚 Guideline notes</button>
+      <button data-view="flows">🔀 Flowcharts</button>
+    </div>
   </div>
 </header>
 
@@ -128,7 +167,25 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 40p
       </div>
     </div>
     <div class="grid" id="grid"></div>
+    <div id="flows" hidden></div>
     <div class="empty" id="empty" hidden><div>🔎</div><p>No guideline matches your search. Try a broader term.</p></div>
+    <section class="panel upcoming">
+      <h2>🛠️ In development at ESHRE</h2>
+      <div class="count">Listed by ESHRE as under development or review; no dates announced.</div>
+      <ul>
+        <li>Good practice recommendations on adenomyosis (terminology, classification, diagnosis and management)</li>
+        <li>Good practice recommendations on expanded carrier screening in MAR</li>
+        <li>Technical aspects of preconception expanded carrier screening</li>
+        <li>Female fertility preservation (update)</li>
+        <li>Frozen embryo transfer (new guideline)</li>
+        <li>Ultrasound terminology for normally sited and ectopic pregnancies (update)</li>
+        <li>Preimplantation genetic testing (update)</li>
+        <li>ART lab performance indicators (update)</li>
+        <li>Preconception care for people presenting with infertility</li>
+        <li>Ethics paper: risks in ART and avoiding harm to offspring</li>
+        <li>Routine psychosocial care in infertility and MAR (update)</li>
+      </ul>
+    </section>
   </div>
 </main>
 
@@ -150,7 +207,8 @@ const CATS = {
   "Fertility preservation":    "#14b8a6",
   "Infertility & ovarian function": "#22c55e",
   "Psychosocial, donation & infection": "#e11d48",
-  "Quality indicators":        "#eab308"
+  "Quality indicators":        "#eab308",
+  "Uterus & congenital anomalies": "#0891b2"
 };
 
 const G = [
@@ -333,7 +391,140 @@ const G = [
  points:["HBV: vaccinate the negative partner and use barrier contraception until vaccination is complete; routine semen processing; give HBIG plus vaccine to newborns; caesarean is not indicated for HBV alone.","HCV: density gradient plus swim-up and washing for semen; caesarean is not indicated for HCV alone.","HIV: advanced semen processing for HIV-positive men regardless of viral load; caesarean if maternal viral load is detectable; combined neonatal prophylaxis.","HPV and HTLV: caesarean not indicated for positivity alone; consider avoiding breastfeeding with HTLV where safe alternatives exist.","Lab: store samples separately by viral status and quarantine gametes and embryos of unknown status in separate dewars."],
  tags:["HIV","hepatitis B","HBV","hepatitis C","HCV","HPV","HTLV","sperm washing","serodiscordant","viral load","cryostorage","liquid nitrogen"],
  search:"ESHRE guideline medically assisted reproduction in patients with a viral infection/disease"}
+,
+/* ---- collaborative guidelines (ESHRE partner or endorsed) ---- */
+{id:"pcos",title:"International Evidence-based Guideline on PCOS",short:"PCOS",year:2023,type:"Collaborative guideline",cat:"Infertility & ovarian function",isNew:true,
+ summary:"International PCOS Network guideline (ESHRE as partner) on diagnosis, metabolic and psychological health, and infertility management in polycystic ovary syndrome.",
+ points:["Adults: diagnose with 2 of 3 Rotterdam features (ovulatory dysfunction, clinical or biochemical hyperandrogenism, polycystic ovaries on ultrasound or raised AMH) after excluding other causes.","AMH can replace ultrasound for the ovarian criterion in adults only; in adolescents, both ovulatory dysfunction and hyperandrogenism are needed and ultrasound/AMH are not used.","Screen for metabolic risk (glucose status, preferably OGTT; lipids; blood pressure; weight) and for depression, anxiety and eating disorders.","Lifestyle support is part of care for everyone, without weight stigma.","Combined oral contraceptives for cycle control and hirsutism; metformin for metabolic features, alone or with the pill.","For anovulatory infertility, letrozole is the first-line drug; gonadotropins or laparoscopic ovarian surgery second line.","In IVF: GnRH antagonist protocol, GnRH agonist trigger and freeze-all when OHSS risk is high; metformin can be considered as adjunct."],
+ tags:["PCOS","polycystic ovary","Rotterdam","AMH","hirsutism","hyperandrogenism","letrozole","metformin","OGTT","insulin resistance","anovulation","ovulation induction","OHSS"],
+ doi:"10.1093/humrep/dead156"},
+
+{id:"turner",title:"Care of Girls and Women with Turner Syndrome (2023 Aarhus meeting)",short:"Turner syndrome",year:2024,type:"Collaborative guideline",cat:"Infertility & ovarian function",isNew:true,
+ summary:"International clinical practice guideline, endorsed by ESHRE, covering diagnosis, growth, puberty, cardiovascular health, fertility and pregnancy in Turner syndrome. Replaces the 2016 version.",
+ points:["Early diagnosis allows timely growth hormone treatment and planned puberty induction with oestradiol.","Discuss fertility early with the girl and her family; ovarian function is often lost in childhood or adolescence.","Fertility preservation (e.g. oocyte cryopreservation) may be considered in selected cases, mainly with mosaicism and remaining ovarian function, with honest counselling on uncertain success.","Pregnancy, spontaneous or with donor oocytes, is high-risk mainly because of aortic dissection and hypertensive disorders.","Before pregnancy: cardiology review with aortic imaging (indexed aortic size), blood pressure and other comorbidities.","With oocyte donation, transfer a single embryo; care should be in a specialised multidisciplinary setting."],
+ tags:["Turner","45,X","mosaicism","POI","oocyte donation","aortic dissection","puberty induction","growth hormone","oocyte cryopreservation"],
+ doi:"10.1093/ejendo/lvae050"},
+
+{id:"gyn-onc-fs",title:"Fertility-Sparing Treatment and Follow-up in Cervical Cancer, Ovarian Cancer and Borderline Ovarian Tumours",short:"Fertility-sparing gynae-oncology",year:2024,type:"Collaborative guideline",cat:"Fertility preservation",isNew:true,
+ summary:"ESGO, ESHRE and ESGE guideline on oncological safety, fertility optimisation, infertility treatment and follow-up when sparing fertility in cervical cancer, ovarian cancer and borderline ovarian tumours.",
+ points:["All decisions in a multidisciplinary team at an expert centre, with full information on oncological and reproductive trade-offs.","Cervical cancer: fertility sparing is for small early-stage tumours (generally up to 2 cm) of usual histology; lymph node staging comes first, then conisation or trachelectomy depending on stage and risk factors.","Borderline ovarian tumours: fertility-sparing surgery (cystectomy or unilateral adnexectomy) is acceptable in most cases, with ultrasound follow-up.","Epithelial ovarian cancer: fertility sparing (unilateral salpingo-oophorectomy with complete staging) is mainly for early-stage, low-grade disease.","Offer referral to reproductive medicine before treatment and consider ovarian stimulation or ART where appropriate.","Plan surveillance and, once childbearing is complete, discuss completion surgery where indicated."],
+ tags:["cervical cancer","trachelectomy","conisation","borderline ovarian tumour","BOT","ovarian cancer","oncofertility","ESGO","ESGE","sentinel lymph node"],
+ link:"https://www.eshre.eu/en/Guidelines-and-Legal/Guidelines/Fertility-sparing-in-gynecologic-cancer"},
+
+{id:"anomalies",title:"Female Genital Tract Anomalies: ESHRE/ESGE Classification and Thessaloniki Consensus on Diagnosis",short:"Genital anomalies",year:2016,type:"Collaborative consensus",cat:"Uterus & congenital anomalies",isNew:true,
+ summary:"ESHRE/ESGE classification of congenital uterine, cervical and vaginal anomalies (2013), and the Thessaloniki consensus on how to diagnose them (2016).",
+ points:["Uterine classes: U0 normal, U1 dysmorphic (T-shaped, infantile, other), U2 septate, U3 bicorporeal, U4 hemi-uterus, U5 aplastic, U6 unclassified.","Cervical sub-classes C0 to C4 (normal, septate, double, unilateral aplasia, aplasia); vaginal sub-classes V0 to V4 (normal, non-obstructing septum, obstructing septum, transverse septum or imperforate hymen, aplasia).","Septate uterus: normal outer contour with an internal indentation over 50% of the uterine wall thickness; bicorporeal: external indentation over 50% of wall thickness.","Asymptomatic women: gynaecological exam and 2D ultrasound as first assessment.","Suspected anomaly, symptoms or high-risk groups (infertility, recurrent loss): 3D transvaginal ultrasound is the recommended test.","MRI and endoscopy (hysteroscopy, laparoscopy) for complex or unclear cases."],
+ tags:["uterine anomalies","Müllerian","septate uterus","bicorporeal","bicornuate","unicornuate","hemi-uterus","T-shaped","3D ultrasound","classification","U2","ESGE","Thessaloniki"],
+ link:"https://www.eshre.eu/en/Guidelines-and-Legal/Guidelines/Diagnosis-and-classification-of-Genital-Anomalies"}
 ];
+
+/* ---------- flowcharts (summarised, simplified for quick reference) ---------- */
+const S=(x)=>({t:"start",x}), P=(x)=>({t:"step",x}), E=(x)=>({t:"end",x}), W=(x)=>({t:"warn",x}), Q=(x,b)=>({t:"q",x,b});
+const B=(l,...n)=>({l,n});
+const FLOWS = {
+ os:[S("Planning ovarian stimulation for IVF/ICSI"),
+   P("Predict response with AMH or AFC (not age, BMI or basal hormones)"),
+   Q("Predicted ovarian response?",[
+     B("High",P("GnRH antagonist protocol"),P("Reduced FSH dose (≈100 to <150 IU)"),Q("High OHSS risk at trigger?",[B("Yes",P("GnRH agonist trigger"),E("Freeze-all")),B("No",E("Standard trigger, fresh transfer"))])),
+     B("Normal",P("GnRH antagonist protocol (fixed start)"),P("150–225 IU gonadotropins"),W("No routine adjuvants or mid-cycle dose changes"),E("Standard trigger and luteal support")),
+     B("Low",P("GnRH antagonist protocol"),W("Do not exceed 300 IU"),W("No GH, DHEA, testosterone, letrozole add-on"),E("Counsel on realistic expectations"))])],
+ et:[S("Deciding how many embryos to transfer"),
+   P("Discuss maternal, fetal and neonatal risks of twins, costs and psychosocial impact"),
+   Q("Normal responder?",[B("Yes",E("Elective single embryo transfer (eSET)")),B("Other situations",P("eSET remains the default; time-lapse or PGT-A results are not reasons for DET"),W("Never transfer more than 2 embryos"))]),
+   W("Do not transfer multiple embryos with planned fetal reduction")],
+ endo:[S("Symptoms suggestive of endometriosis"),
+   P("History + clinical examination"),P("Imaging: TVUS or MRI"),
+   Q("Imaging positive?",[B("Yes",E("Treat according to goal")),B("No, but suspicion persists",P("Empirical hormonal treatment"),P("Laparoscopy if imaging negative and empirical treatment fails or is unsuitable"))]),
+   Q("Main goal?",[
+     B("Pain",P("1st line: combined hormonal contraceptive or progestogen (incl. LNG-IUS, implant)"),P("2nd line: GnRH agonist or antagonist (with add-back)"),P("Surgery as an option; AI for refractory pain"),W("No preoperative hormones to improve surgery")),
+     B("Infertility",P("Stage I/II: operative rather than diagnostic laparoscopy"),P("Use EFI after surgery to plan next step"),P("IUI / ART as indicated"),W("No routine surgery before ART for stage I/II; no long GnRHa pre-treatment"))])],
+ "deep-endo":[S("Suspected deep endometriosis"),P("Pre-operative imaging (expert US/MRI) + vaginal & rectal exam"),
+   Q("Organ involved?",[B("Bowel",P("Shaving, discoid or segmental resection by size/depth"),P("Colorectal surgeon in MDT")),B("Bladder",P("Cystoscopy; partial cystectomy if needed")),B("Ureter",P("Urology input; stent if hydronephrosis")),B("Nerves",P("Nerve-sparing approach; conservative if bilateral hypogastric involvement"))]),
+   E("Operate in an expert multidisciplinary centre")],
+ rpl:[S("≥ 2 pregnancy losses"),
+   P("History, lifestyle advice (stop smoking, healthy BMI)"),
+   P("Recommended tests: antiphospholipid antibodies (LA, aCL, anti-β2GP1), TSH + TPO-Ab, uterine 3D US, genetic analysis of pregnancy tissue (array-CGH)"),
+   W("Not recommended: HLA, cytokines, NK cells, luteal phase, androgens, PCOS/insulin, prolactin without symptoms"),
+   Q("Cause found?",[
+     B("APS",E("Low-dose aspirin + heparin in next pregnancy")),
+     B("Thyroid",E("Treat overt hypothyroidism; manage subclinical case-by-case")),
+     B("Uterine / genetic",P("Individualise surgery; parental karyotype after individual assessment"),E("Genetic counselling if needed")),
+     B("Unexplained",P("Supportive care in early pregnancy"),P("Vaginal progesterone may be considered if bleeding in early pregnancy"),W("No heparin, aspirin, steroids or immunotherapy"))])],
+ rif:[S("Repeated failure of embryo transfers"),
+   P("RIF when expected cumulative success (≈60%) has not been reached"),
+   P("Review age, embryo quality, lifestyle (smoking, BMI, alcohol) and previous treatment"),
+   P("Assess uterus by imaging; hysteroscopy only if imaging suggests pathology"),
+   W("Avoid outside research: immune tests/treatments, receptivity tests, intralipids, PRP, G-CSF, scratching"),
+   E("Honest counselling on prognosis and options")],
+ ui:[S("Infertile couple, standard work-up normal"),
+   P("Ovulation, tubal patency, uterine cavity (3D US) and WHO semen analysis normal"),
+   W("No routine laparoscopy, endometrial biopsy, post-coital test, extra sperm tests, thrombophilia, vitamin D, prolactin"),
+   P("1st line: IUI with ovarian stimulation"),
+   Q("No pregnancy after several IUI cycles?",[B("Yes",E("Conventional IVF (ICSI not preferred)"))]),
+   W("No hysteroscopy, scratching or antioxidants")],
+ poi:[S("Woman < 40 with oligo/amenorrhoea"),
+   P("Measure FSH; POI if FSH > 25 IU/L with menstrual disturbance"),
+   W("AMH is not the primary diagnostic test"),
+   Q("Iatrogenic cause?",[B("No",P("Karyotype"),P("FMR1 premutation"),P("21-hydroxylase antibodies"),P("Consider thyroid antibodies")),B("Yes",P("Document treatment history"))]),
+   P("Hormone therapy until usual age of menopause (continuous/extended regimen if using the pill)"),
+   P("DXA at diagnosis; cardiovascular and bone risk follow-up"),
+   E("Fertility counselling (oocyte donation, small spontaneous chance) + psychological support")],
+ fp:[S("Woman facing gonadotoxic treatment"),
+   P("Early referral, MDT, counselling + decision aids"),
+   Q("Overt POI already?",[B("Yes",W("Fertility preservation not recommended")),B("No",
+     Q("Time and suitability for stimulation?",[
+       B("Yes",P("Ovarian stimulation (random start possible)"),P("Letrozole if oestrogen-sensitive cancer"),E("Oocyte and/or embryo cryopreservation")),
+       B("No / prepubertal",E("Ovarian tissue cryopreservation (slow freezing)"))]))]),
+   P("Breast cancer: GnRHa during chemo as an option for ovarian protection, not a substitute"),
+   E("Later: check tissue for malignant cells before transplant; stop tamoxifen ≥ 3 months before pregnancy")],
+ ttc:[S("Boy or adolescent facing gonadotoxic therapy"),
+   P("Assess gonadotoxic risk and pubertal stage; counsel child and parents"),
+   Q("Can sperm be obtained?",[B("Yes",E("Semen cryopreservation (or surgical sperm retrieval)")),B("No",E("Testicular tissue cryopreservation in a dedicated programme"))]),
+   W("Future use of tissue is still experimental")],
+ "endometrial-ca":[S("Endometrial carcinoma, wish to preserve fertility"),
+   P("Expert pathology: low-grade endometrioid; MRI or expert US: no myometrial invasion or spread"),
+   Q("Eligible?",[B("No",E("Standard surgery")),B("Yes",
+     P("Progestin (oral or LNG-IUS) ± hysteroscopic resection"),
+     P("Hysteroscopy + biopsy at regular intervals"),
+     Q("Complete response?",[B("Yes",P("Attempt pregnancy soon; refer for ART if needed"),E("Hysterectomy after childbearing")),B("No / progression",W("Definitive surgery"))]))])],
+ "gyn-onc-fs":[S("Gynaecological cancer, wish to preserve fertility"),
+   P("MDT at an expert centre; refer to reproductive medicine"),
+   Q("Tumour type?",[
+     B("Cervical",P("Small early-stage tumour, usual histology"),P("Lymph node staging first"),E("Conisation or trachelectomy depending on stage and risk")),
+     B("Borderline ovarian",E("Cystectomy or unilateral adnexectomy; ultrasound follow-up")),
+     B("Ovarian cancer",P("Early-stage, low-grade"),E("Unilateral salpingo-oophorectomy + complete staging"))]),
+   P("Discuss completion surgery once childbearing is complete")],
+ mosaic:[S("PGT-A result reported as mosaic"),
+   Q("Euploid embryo available?",[B("Yes",E("Transfer the euploid embryo first")),B("No",
+     P("Genetic counselling on uncertain outcomes"),
+     P("If chosen: prioritise embryos with the lowest-risk profile"),
+     E("Informed consent → transfer → invasive prenatal testing advised and follow-up"))])],
+ "pgt-org":[S("Couple asking for PGT"),P("Check indication (PGT-M, PGT-SR, PGT-A) and exclusion criteria"),P("Genetic counselling + information on accuracy, limits and alternatives (prenatal diagnosis, donation)"),P("IVF/ICSI + embryo biopsy (usually blastocyst)"),P("Testing and transfer of unaffected embryo"),E("Confirmatory prenatal testing offered; follow-up of pregnancy and child")],
+ viral:[S("Screen both partners before MAR: HIV, HBV, HCV"),
+   Q("Positive result?",[
+     B("HBV",P("Vaccinate the negative partner; barrier contraception until immune"),P("Routine semen processing"),E("Newborn: HBIG + vaccine; CS not for HBV alone")),
+     B("HCV",P("Density gradient + swim-up + washing"),E("CS not for HCV alone")),
+     B("HIV",P("Advanced semen processing, regardless of viral load"),E("CS if maternal viral load detectable; neonatal prophylaxis"))]),
+   E("Lab: separate cryostorage by viral status; quarantine unknown status")],
+ pcos:[S("Suspected PCOS"),
+   Q("Age group?",[B("Adult",P("2 of 3: ovulatory dysfunction, hyperandrogenism, PCOM on US or high AMH")),B("Adolescent",P("Both ovulatory dysfunction and hyperandrogenism; no US/AMH"))]),
+   P("Exclude other causes (TSH, prolactin, 17-OHP, others as indicated)"),
+   P("Screen: glucose (OGTT), lipids, BP, weight; depression, anxiety, eating disorders"),
+   Q("Main goal?",[
+     B("Cycles / hirsutism",E("Lifestyle + COCP ± metformin")),
+     B("Fertility",P("1st line: letrozole"),P("2nd line: gonadotropins or laparoscopic ovarian surgery"),E("IVF: antagonist, agonist trigger, freeze-all if OHSS risk"))])],
+ turner:[S("Girl or woman with Turner syndrome"),
+   P("Early fertility counselling with family"),
+   Q("Remaining ovarian function (often mosaic)?",[B("Yes",E("Consider fertility preservation, with realistic counselling")),B("No",P("Puberty induction / HRT"))]),
+   Q("Planning pregnancy?",[B("Yes",P("Cardiology review with aortic imaging and indexed aortic size"),W("High-risk: aortic dissection, hypertension"),E("Oocyte donation with single embryo transfer; care in specialised MDT"))])],
+ anomalies:[S("Suspected congenital genital anomaly"),
+   Q("Who?",[B("Asymptomatic",P("Gynaecological exam + 2D US")),B("Symptomatic / infertility / RPL",E("3D transvaginal US")),B("Complex or unclear",E("MRI ± endoscopy"))]),
+   P("Classify uterus U0–U6, cervix C0–C4, vagina V0–V4"),
+   Q("Uterine contour?",[B("Normal outer contour, internal indentation > 50% wall",E("U2 septate")),B("External indentation > 50% wall",E("U3 bicorporeal"))])],
+ opu:[S("Oocyte pick-up"),P("Check indication, consent, analgesia/sedation plan, equipment and ultrasound set-up"),P("Vaginal preparation and asepsis"),P("Ultrasound-guided aspiration, minimal punctures"),P("Flushing not routinely needed"),E("Post-procedure observation; recognise bleeding, infection or injury")],
+ "endo-class":[S("Describing endometriosis"),Q("Purpose?",[B("Surgical description of deep disease",E("#Enzian")),B("Fertility prognosis after surgery",E("EFI")),B("Communication / research",E("rASRM, with known limits"))]),W("No system predicts pain or quality of life")],
+ addons:[S("Patient asks about an add-on"),Q("Proven benefit and safety?",[B("No (most add-ons)",W("Do not offer routinely; research only if appropriate")),B("Yes / research setting",P("Use within a trial or clear protocol"))]),E("Always explain evidence, risks and extra costs")]
+};
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -342,14 +533,30 @@ const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':
 const SYN = {rpl:"recurrent pregnancy loss",rif:"recurrent implantation failure",poi:"premature ovarian insufficiency",pof:"premature ovarian",fp:"fertility preservation",
   ohss:"ohss",tlt:"time-lapse",opu:"oocyte pick",ivf:"ivf",ui:"unexplained",miscarriage:"pregnancy loss",egg:"oocyte",eggs:"oocyte",hrt:"hormone therapy",
   aspirin:"aspirin",lmwh:"heparin",art:"art",endo:"endometrio"};
+function flowText(nodes){return (nodes||[]).map(n=>n.x+" "+(n.b||[]).map(b=>b.l+" "+flowText(b.n)).join(" ")).join(" ");}
+function renderFlow(nodes,ts){
+  let h='<div class="fc">';
+  nodes.forEach((n,i)=>{
+    if(i>0) h+='<div class="arr"></div>';
+    h+=`<div class="fn ${n.t}">${hl(n.x,ts||[])}</div>`;
+    if(n.b && n.b.length){
+      h+='<div class="arr"></div><div class="br">';
+      n.b.forEach(b=>{ h+=`<div class="bcol"><span class="bl">${esc(b.l)}</span><div class="arr"></div>${renderFlow(b.n,ts)}</div>`; });
+      h+='</div>';
+    }
+  });
+  return h+'</div>';
+}
+const LEGEND = `<div class="legend"><span><i style="background:var(--c);border-color:var(--c)"></i>Start</span><span><i style="border-color:var(--c)"></i>Decision</span><span><i style="border-color:var(--line)"></i>Action</span><span><i style="background:#ecfdf5;border-color:#34d399"></i>Outcome</span><span><i style="background:#fff1f2;border-color:#fb7185"></i>Avoid / caution</span></div>`;
 G.forEach(g=>{
   g.color = CATS[g.cat];
-  g.hay = norm([g.title,g.short,g.summary,g.cat,g.type,g.year,...g.points,...g.tags].join(" "));
+  g.flow = FLOWS[g.id] || null;
+  g.hay = norm([g.title,g.short,g.summary,g.cat,g.type,g.year,...g.points,...g.tags,flowText(g.flow)].join(" "));
   g.titleHay = norm(g.title+" "+g.short+" "+g.tags.join(" "));
   g.url = g.doi ? "https://doi.org/"+g.doi : (g.link || "https://pubmed.ncbi.nlm.nih.gov/?term="+encodeURIComponent(g.search||g.title));
 });
 
-let state = {q:"", cat:"All", type:"All", sort:"new"};
+let state = {q:"", cat:"All", type:"All", sort:"new", view:"notes"};
 
 function terms(q){
   return norm(q).split(/\s+/).filter(Boolean).map(t=>SYN[t]?[t,norm(SYN[t])]:[t]);
@@ -410,6 +617,19 @@ function render(){
     : so==="az" ? a.g.title.localeCompare(b.g.title)
     : b.g.year-a.g.year);
 
+  if(state.view==="flows"){
+    const fl = list.filter(x=>x.g.flow);
+    $("#count").innerHTML = `Showing <b>${fl.length}</b> flowcharts`+(state.q?` for “${esc(state.q)}”`:"");
+    $("#empty").hidden = fl.length>0;
+    $("#grid").hidden = true; $("#flows").hidden = false;
+    $("#flows").innerHTML = fl.map(({g})=>`<div class="flowcard" style="--c:${g.color}">
+      <div class="meta"><span class="tag">${esc(g.cat)}</span><span class="year">${g.year}</span></div>
+      <h3>${esc(g.title)}</h3><div class="sub">Simplified pathway for quick reference · <a href="#${g.id}" data-open="${g.id}">open full notes</a></div>
+      <div class="fcwrap">${renderFlow(g.flow,ts)}</div>${LEGEND}</div>`).join("");
+    document.querySelectorAll("[data-open]").forEach(a=>a.onclick=e=>{e.preventDefault();openG(a.dataset.open);});
+    return;
+  }
+  $("#grid").hidden = false; $("#flows").hidden = true;
   $("#count").innerHTML = `Showing <b>${list.length}</b> of ${G.length} documents`+(state.q?` for “${esc(state.q)}”`:"");
   $("#empty").hidden = list.length>0;
   $("#grid").innerHTML = list.map(({g})=>{
@@ -420,7 +640,7 @@ function render(){
       if(p) snippet = p;
     }
     return `<article class="card" style="--c:${g.color}" data-id="${g.id}" tabindex="0">
-      <div class="meta"><span class="tag">${esc(g.cat)}</span><span class="type">${esc(g.type)}</span><span class="year">${g.year}</span></div>
+      <div class="meta"><span class="tag">${esc(g.cat)}</span><span class="type">${esc(g.type)}</span>${g.flow?'<span class="fbadge">🔀 Flowchart</span>':''}${g.isNew?'<span class="badge-new">Collaborative</span>':''}<span class="year">${g.year}</span></div>
       <h3>${hl(g.title,ts)}</h3>
       <p>${hl(snippet,ts)}</p>
       <span class="more">Key points →</span>
@@ -449,10 +669,12 @@ function openG(id){
       <p style="margin:0">${hl(g.summary,ts)}</p>
       <h4>Key points</h4>
       <ul>${g.points.map(p=>`<li>${hl(p,ts)}</li>`).join("")}</ul>
+      ${g.flow?`<h4>Flowchart</h4><div class="fcwrap" style="overflow-x:auto">${renderFlow(g.flow,ts)}</div>${LEGEND}`:""}
       <h4>Read the full document</h4>
       <div class="links">
         <a class="btn primary" href="${g.url}" target="_blank" rel="noopener">${g.doi?"Open publication (DOI)":(g.link?"Open on eshre.eu":"Find on PubMed")} ↗</a>
         <a class="btn" href="https://www.eshre.eu/Guidelines-and-Legal/Guidelines" target="_blank" rel="noopener">All ESHRE guidelines ↗</a>
+        <button class="btn printbtn" onclick="window.print()">🖨️ Print / save PDF</button>
       </div>
       <h4>Keywords</h4>
       <div class="kw">${g.tags.map(t=>`<span data-kw="${esc(t)}">${esc(t)}</span>`).join("")}</div>
@@ -477,6 +699,11 @@ function setTheme(d){document.body.classList.toggle("dark",d);themeBtn.textConte
 let dark=false; try{dark=localStorage.getItem("eshre-dark")==="1"}catch(e){}
 setTheme(dark); themeBtn.onclick=()=>setTheme(!document.body.classList.contains("dark"));
 
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{
+  state.view=b.dataset.view;
+  document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("on",x===b));
+  render(); $(".panel").scrollIntoView({behavior:"smooth",block:"start"});
+});
 buildCats(); buildTypes(); buildQuick(); render();
 if(location.hash) openG(location.hash.slice(1));
 </script>
